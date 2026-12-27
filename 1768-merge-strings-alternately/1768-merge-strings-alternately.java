@@ -1,11 +1,15 @@
 class Solution {
-    public String mergeAlternately(String w1, String w2) {
-        int n = w1.length() + w2.length();
-        int top = 0;
+    public String mergeAlternately(String word1, String word2) {
+        int a = word1.length();
+        int b = word2.length();
+        int n = a + b;
         char[] arr = new char[n];
-        for (int i = 0; i < Math.max(w1.length(), w2.length()); i++) {
-            if(i < w1.length()) arr[top++] = w1.charAt(i);
-            if(i < w2.length()) arr[top++] = w2.charAt(i);
+        int top = 0;
+        for (int i = 0; i < Math.max(a, b); i++) {
+            if (i < a)
+                arr[top++] = word1.charAt(i);
+            if (i < b)
+                arr[top++] = word2.charAt(i);
         }
         return new String(arr);
     }
